@@ -1,0 +1,3 @@
+[**Home**](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/home)   
+[**Paneles, plugins y controles**](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/Paneles,-plugins-y-controles)  
+[**Ciclo de vida**](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/Ciclo-de-vida)
