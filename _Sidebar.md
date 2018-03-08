@@ -2,4 +2,5 @@
 [**Paneles, plugins y controles**](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/Paneles,-plugins-y-controles)  
 [**Ciclo de vida**](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/Ciclo-de-vida)  
 **facade**  
-&nbsp;[facade/js/miPlugin.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-miplugin.js) 
+&nbsp;[facade/js/miPlugin.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-miplugin.js)  
+&nbsp;[facade/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/facade-js-mipluginControl.js) 
