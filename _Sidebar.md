@@ -3,4 +3,6 @@
 [**Ciclo de vida**](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/Ciclo-de-vida)  
 **facade**  
 &nbsp;[facade/js/miPlugin.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-miplugin.js)  
-&nbsp;[facade/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-mipluginControl.js) 
+&nbsp;[facade/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-mipluginControl.js)  
+**impl**  
+&nbsp;[impl/_ol_/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/impl-js-mipluginControl.js)
