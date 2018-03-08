@@ -1,0 +1,77 @@
+## mipluginControl.js  
+**> Constructor**  
+Al igual que hicimos con el plugin, gestionamos las dependencias de nuestro control con las directivas import/export, y definimos su constructor. En este constructor realizaremos normalmente los siguientes pasos:      
+```javascript  
+import namespace from 'util/decorator';
+import mipluginImplControl from 'impl/mipluginControl';
+
+@namespace("M.control")
+export class mipluginControl extends M.Control {
+
+ constructor() {
+   // 1. Comprobar que la implementación usada del mapa tiene disponible el control
+   // que estamos creando
+   if (M.utils.isUndefined(M.impl.control.miPluginControl)) {
+      M.exception('La implementación usada no crea controles miPluginControl');
+   }
+   // 2. Instanciar la implementación del control
+   let impl = new M.impl.control.miPluginControl();
+   super(impl, "miplugin");
+   
+   // 3. Ya podemos declarar cualquier atributo interno
+   this.attr1 = ...
+   ... 
+});
+```
+**> createView**  
+Con este método generamos la vista del control, que además es parámetro de salida. Puede implementarse de dos formas:
+  
+1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html) del plugin.  
+Y devolvemos la compilación de dicha plantilla especificando su nombre y extensión al método _M.template.compile_:
+  ```javascript
+  // OPCION A: Compilar el template indicando unicamente su nombre, para que lo incluya
+  // en el plugin final compilado (recomendado)
+  createView(map) {
+     return M.template.compile('miplugin.html');
+  };
+
+  // OPCION B: Externalizar el template indicando una url, para que lo busque ahi
+  createView(map) {
+     return M.template.compile('[http://url/]miplugin.html',{
+                'jsonp':true
+      });
+  };
+  ```
+2. Otra opción es devolver directamente el HTML creándolo con javascript mediante la API DOM del navegador, por ejemplo:  
+
+  ```javascript  
+  createView(map) {
+    let ctrlDiv = document.createElement('div');
+    ctrolDiv.className = 'mi-control-plugin';
+    return ctrlDiv;
+  };  
+  ```
+Hay que tener en cuenta dos cosas:
+* Puede que haya que pasar parámetros a la interfaz. Esto se hace tal como se explica en la sección: [gestión de parámetros](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/parametros). 
+* La vista del control deba tener eventos asociados cuando se interactúa con ella. Para saber más sobre cómo gestionarlos: [gestión de eventos](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/eventos).  
+
+Otro aspecto importante de este método es que recibe como parámetro de entrada el mapa al que pertenecerá. En caso de que nuestro control necesite acceder al mismo y sus características, podemos inicializar una variable interna para que haga referencia a dicho mapa, y así esté disponible desde cualquier punto del control en su fachada:  
+```javascript  
+  createView(map) {
+    this.facadeMap_ = map;
+    ...
+  };  
+
+ otraFuncion(){
+    let nivelZoom = this.facadeMap_.getZoom();
+    ...
+ }
+``` 
+
+**> getActivationButton**  
+Este método devuelve el elemento HTML que representará el botón que activará y desactivará el control. Recibe el HTML generado por _createView_. En nuestro ejemplo, es un botón con id “m-miplugincontrol-button”:  
+```javascript  
+getActivationButton(html) {
+   return html.querySelector('button#m-miplugincontrol-button');
+};
+``` 
