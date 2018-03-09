@@ -4,7 +4,7 @@
 **facade**  
 &nbsp;[facade/js/miPlugin.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-miplugin.js)  
 &nbsp;[facade/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-mipluginControl.js)  
-&nbsp;[facade/assets/css/miplugin.css](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/facade-assets-css-miplugin.css)  
+&nbsp;[facade/assets/css/miplugin.css](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-assets-css-miplugin.css)  
 **impl**  
 &nbsp;[impl/_ol_/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/impl-js-mipluginControl.js)  
 **template**  
