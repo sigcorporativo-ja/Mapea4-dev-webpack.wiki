@@ -7,7 +7,7 @@ createView(map)
   let this_ = this;
   return new Promise((success, fail) => {
       const html = M.template.compileSync(template, {
-           'vars': {'scales':this_.scales_});
+           'vars': {'scales':this_.scales_} });
       this_.addEvents(html);
       success(html);
     });  
