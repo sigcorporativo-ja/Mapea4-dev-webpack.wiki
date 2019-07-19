@@ -1,11 +1,14 @@
 ## mipluginControl.js  
 **> Constructor**  
-Al igual que hicimos con el plugin, gestionamos las dependencias de nuestro control con las directivas import/export, y definimos su constructor. En este constructor realizaremos normalmente los siguientes pasos:      
+Al igual que hicimos con el plugin, definimos el módulo y gestionamos las dependencias de nuestro control con las directivas import/export, y definimos su constructor. En este constructor realizaremos normalmente los siguientes pasos:      
 ```javascript  
-import namespace from 'util/decorator';
-import mipluginImplControl from 'impl/mipluginControl';
+/**
+ * @module M/control/YooyooControl
+ */
 
-@namespace("M.control")
+import MipluginImplControl from 'impl/miplugincontrol';
+import template from 'templates/miplugincontrol'
+
 export class mipluginControl extends M.Control {
 
  constructor() {
@@ -27,29 +30,34 @@ export class mipluginControl extends M.Control {
 Con este método generamos la vista del control, que además es parámetro de salida. Puede implementarse de dos formas:
   
 1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html) del plugin.  
-Y devolvemos la compilación de dicha plantilla especificando su nombre y extensión al método _M.template.compile_:
+Y devolvemos la compilación de dicha plantilla, la cual hemos importado al inicio del fichero. Usamos el método _M.template.compileSync_ puesto que no tenemos que realizar una petición para obtenerla y el proceso será síncrono:
   ```javascript
   // OPCION A: Compilar el template indicando unicamente su nombre, para que lo incluya
   // en el plugin final compilado (recomendado)
   createView(map) {
-     return M.template.compile('miplugin.html');
+     return new Promise((success, fail) => {
+      const html = M.template.compileSync(template);
+      // Añadir código dependiente del DOM
+      success(html);
+    });
   };
+También podría construirse directamente el HTML creándolo con javascript mediante la API DOM del navegador, por lo que no importaríamos la plantilla y devolveríamos este HTML creado. Por ejemplo:  
 
-  // OPCION B: Externalizar el template indicando una url, para que lo busque ahi
+  ```javascript  
+  createView(map) {
+    return new Promise((success, fail) => {
+      let ctrlDiv = document.createElement('div');
+      ctrolDiv.className = 'mi-control-plugin';
+      success(ctrlDiv);
+    });    
+  };  
+  ```
+  // OPCION B: Externalizar el template indicando una url, para que lo busque ahí. Usamos el método _M.template.compile_ ya que tenemos que realizar una petición para obtener la plantilla y el proceso será asíncrono
   createView(map) {
      return M.template.compile('[http://url/]miplugin.html',{
                 'jsonp':true
       });
   };
-  ```
-2. Otra opción es devolver directamente el HTML creándolo con javascript mediante la API DOM del navegador, por ejemplo:  
-
-  ```javascript  
-  createView(map) {
-    let ctrlDiv = document.createElement('div');
-    ctrolDiv.className = 'mi-control-plugin';
-    return ctrlDiv;
-  };  
   ```
 Hay que tener en cuenta dos cosas:
 * Puede que haya que pasar parámetros a la interfaz. Esto se hace tal como se explica en la sección: [gestión de parámetros](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/parametros). 
