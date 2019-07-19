@@ -31,8 +31,6 @@ Con este método generamos la vista del control, que además es parámetro de sa
   
 1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html) del plugin y devolvemos la compilación de dicha plantilla, la cual hemos importado al inicio del fichero. Usamos el método _M.template.compileSync_ puesto que no tenemos que realizar una petición para obtenerla y el proceso será síncrono:
   ```javascript
-  // OPCION A: Compilar el template indicando unicamente su nombre, para que lo incluya
-  // en el plugin final compilado (recomendado)
   createView(map) {
      return new Promise((success, fail) => {
       const html = M.template.compileSync(template);
@@ -40,6 +38,7 @@ Con este método generamos la vista del control, que además es parámetro de sa
       success(html);
     });
   };
+```
 También podría construirse directamente el HTML creándolo con javascript mediante la API DOM del navegador, por lo que no importaríamos la plantilla y devolveríamos este HTML creado. Por ejemplo:  
 
   ```javascript  
@@ -51,7 +50,8 @@ También podría construirse directamente el HTML creándolo con javascript medi
     });    
   };  
   ```
-  // OPCION B: Externalizar el template indicando una url, para que lo busque ahí. Usamos el método _M.template.compile_ ya que tenemos que realizar una petición para obtener la plantilla y el proceso será asíncrono
+2. Externalizar el template indicando una url, para que lo busque ahí. Usamos el método _M.template.compile_ ya que tenemos que realizar una petición para obtener la plantilla y el proceso será asíncrono
+```javascript
   createView(map) {
      return M.template.compile('[http://url/]miplugin.html',{
                 'jsonp':true
