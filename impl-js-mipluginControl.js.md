@@ -5,9 +5,10 @@ Una vez definida la fachada del plugin, hay que desarrollar las distintas implem
 **> Constructor**  
 Provee la implementación como dependencia al igual que ocurría para la fachada, instancia la implementación del control, y llama al constructor padre de _M.impl.Control_:  
 ```javascript 
-import namespace from 'util/decorator';
+/**
+ * @module M/impl/control/YooyooControl
+ */
 
-@namespace("M.impl.control")
 export class mipluginControl extends M.impl.Control {
 
   constructor() {
