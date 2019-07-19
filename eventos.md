@@ -4,17 +4,13 @@ La gestión de los eventos en el pugin se suele iniciar en la [fachada del contr
 ```javascript
 createView(map) 
 {
-  let this_ = this;    
-  let promise = new Promise(function(success, fail) {
-    M.template.compile('mapea/plugins/scaleSelector/templates/scaleSelector.html', {
-           'vars': {'scales':this_.scales_}
-     }).then(function(html) {
-          this_.addEvents(html);
-          success(html);
-     });   
-    });
-    
-    return promise;
+  let this_ = this;
+  return new Promise((success, fail) => {
+      const html = M.template.compileSync(template, {
+           'vars': {'scales':this_.scales_});
+      this_.addEvents(html);
+      success(html);
+    });  
 };
 ```  
 En este caso la gestión se realizará en el método **_addEvents_**. Dentro del mismo, y teniendo ya acceso a los elementos html de la interfaz del plugin, podemos llamar a tantos métodos de fachada o implementación como sea necesario.  
