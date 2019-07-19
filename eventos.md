@@ -4,11 +4,10 @@ La gestión de los eventos en el pugin se suele iniciar en la [fachada del contr
 ```javascript
 createView(map) 
 {
-  let this_ = this;
   return new Promise((success, fail) => {
       const html = M.template.compileSync(template, {
            'vars': {'scales':this_.scales_} });
-      this_.addEvents(html);
+      this.addEvents(html);
       success(html);
     });  
 };
