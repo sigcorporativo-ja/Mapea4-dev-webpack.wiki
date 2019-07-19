@@ -1,12 +1,14 @@
 ## miplugin.js  
-El código comienza con la importación de las clases necesarias para el plugin, tras lo cual se comienza la construcción del mismo:  
+El código comienza con la definición del módulo y la importación de las clases necesarias para el plugin, tras lo cual se comienza la construcción del mismo:  
 ```javascript  
-import namespace from 'util/decorator';
+/**
+ * @module M/plugin/Miplugin
+ */
 import mipluginControl from './mipluginControl.js';
 import css from 'assets/css/miplugin.css';
 
 @namespace("M.plugin")
-class miplugin extends M.Plugin {
+class Miplugin extends M.Plugin {
 ...
 ```
 **> Constructor**  
