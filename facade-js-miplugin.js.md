@@ -4,8 +4,8 @@ El código comienza con la definición del módulo y la importación de las clas
 /**
  * @module M/plugin/Miplugin
  */
-import mipluginControl from './mipluginControl.js';
-import css from 'assets/css/miplugin.css';
+import MipluginControl from './miplugincontrol';
+import 'assets/css/miplugin';
 
 @namespace("M.plugin")
 class Miplugin extends M.Plugin {
