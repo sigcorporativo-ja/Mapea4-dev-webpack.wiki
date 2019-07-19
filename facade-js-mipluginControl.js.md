@@ -29,8 +29,7 @@ export class mipluginControl extends M.Control {
 **> createView**  
 Con este método generamos la vista del control, que además es parámetro de salida. Puede implementarse de dos formas:
   
-1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html) del plugin.  
-Y devolvemos la compilación de dicha plantilla, la cual hemos importado al inicio del fichero. Usamos el método _M.template.compileSync_ puesto que no tenemos que realizar una petición para obtenerla y el proceso será síncrono:
+1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html) del plugin y devolvemos la compilación de dicha plantilla, la cual hemos importado al inicio del fichero. Usamos el método _M.template.compileSync_ puesto que no tenemos que realizar una petición para obtenerla y el proceso será síncrono:
   ```javascript
   // OPCION A: Compilar el template indicando unicamente su nombre, para que lo incluya
   // en el plugin final compilado (recomendado)
