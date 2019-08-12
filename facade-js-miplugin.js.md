@@ -7,7 +7,6 @@ El código comienza con la definición del módulo y la importación de las clas
 import MipluginControl from './miplugincontrol';
 import 'assets/css/miplugin';
 
-@namespace("M.plugin")
 class Miplugin extends M.Plugin {
 ...
 ```
